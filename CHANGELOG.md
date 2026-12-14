@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0-beta.2
 - Require a strong bearer token for HTTP server startup and all API requests.
 - Bound concurrent HTTP connection workers to 16 and set a 10-second socket inactivity timeout.
 

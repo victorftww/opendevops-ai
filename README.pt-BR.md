@@ -13,7 +13,7 @@
 
 [English](README.md) · [Segurança](SECURITY.md) · [Roadmap](docs/roadmap.md)
 
-Projeto independente em versão inicial (0.4.0-beta.1), sem afiliação à OpenAI. A proposta é ajudar desenvolvedores que administram várias aplicações em servidores pequenos, sem conceder acesso root nem execução livre de comandos a agentes de IA.
+Projeto independente em versão inicial (0.4.0-beta.2), sem afiliação à OpenAI. A proposta é ajudar desenvolvedores que administram várias aplicações em servidores pequenos, sem conceder acesso root nem execução livre de comandos a agentes de IA.
 
 ## Demonstração
 

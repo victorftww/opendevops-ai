@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "opendevops-ai"
-version = "0.4.0b1"
+version = "0.4.0b2"
 description = "Local-first, least-privilege Linux VPS observability and AI-ready diagnostics"
 readme = "README.md"
 requires-python = ">=3.10"

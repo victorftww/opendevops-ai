@@ -13,7 +13,7 @@
 
 [Português (Brasil)](README.pt-BR.md) · [Security](SECURITY.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
-OpenDevOps AI addresses a narrow problem: when several applications share a small VPS, developers need to know what is healthy, what is failing, and what evidence to give an AI coding agent — without granting that agent shell or root access. This is an independent community project, not affiliated with OpenAI. Early release: v0.4.0-beta.1.
+OpenDevOps AI addresses a narrow problem: when several applications share a small VPS, developers need to know what is healthy, what is failing, and what evidence to give an AI coding agent — without granting that agent shell or root access. This is an independent community project, not affiliated with OpenAI. Early release: v0.4.0-beta.2.
 
 ## Demo
 
