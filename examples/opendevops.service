@@ -1,0 +1,17 @@
+# Example for ~/.config/systemd/user/opendevops.service; edit paths first.
+[Unit]
+Description=OpenDevOps AI local console
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/opendevops-ai
+EnvironmentFile=%h/.config/opendevops/environment
+ExecStart=/usr/bin/python3 -m opendevops --config %h/opendevops-ai/config.local.json serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

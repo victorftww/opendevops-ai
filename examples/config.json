@@ -1,0 +1,13 @@
+{
+  "services": [
+    "nginx.service",
+    "postgresql.service"
+  ],
+  "user_services": [],
+  "action_services": [],
+  "docker": false,
+  "pm2": false,
+  "ai_model": "",
+  "projects": [],
+  "github_enabled": false
+}
