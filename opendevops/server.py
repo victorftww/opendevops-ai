@@ -1,6 +1,7 @@
 import hmac
 import json
 import os
+import re
 import threading
 import time
 from datetime import datetime, timezone
@@ -54,7 +55,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version='OpenDevOps/0.4'
     sys_version=''
     def setup(self):
-        super().setup(); self.connection.settimeout(60)
+        super().setup(); self.connection.settimeout(10)
     def log_message(self, fmt, *args):
         # Avoid recording query strings or credentials.
         return
@@ -85,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
         if write and not token:
             self.error(403,'Configure an access token to enable write operations'); return False
         supplied=self.headers.get('Authorization','')
-        if token and not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):
+        if not token or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):
             self.error(401,'Access token required'); return False
         return True
     def do_HEAD(self):
@@ -155,7 +156,11 @@ class Handler(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     daemon_threads=True
+    MAX_CONNECTIONS=16
     def __init__(self,port,config,history_path=None):
+        if not isinstance(config.token,str) or len(config.token)<24 or not re.fullmatch(r'[A-Za-z0-9._~-]+',config.token):
+            raise ValueError('OPENDEVOPS_TOKEN must be at least 24 URL-safe ASCII characters')
+        self.connection_slots=threading.BoundedSemaphore(self.MAX_CONNECTIONS)
         self.state=State(config); self.sampler=None
         super().__init__(('127.0.0.1',port),Handler)
         self.started=time.monotonic(); self.projects=ProjectMonitor(config.projects)
@@ -164,6 +169,21 @@ class Server(ThreadingHTTPServer):
                 self.sampler=Sampler(self.state,History(history_path)); self.sampler.start()
             except Exception:
                 self.projects.close(); super().server_close(); raise
+    def process_request(self, request, client_address):
+        # Acquire before spawning a worker, so slow clients cannot create unbounded threads.
+        if not self.connection_slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.connection_slots.release()
+            raise
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.connection_slots.release()
     def server_close(self):
         self.projects.close()
         if self.sampler: self.sampler.close()

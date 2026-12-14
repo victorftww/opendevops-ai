@@ -56,7 +56,7 @@ ssh -N -L 8765:127.0.0.1:8765 USUARIO@IP_DA_VPS
 
 Acesse `http://127.0.0.1:8765` no navegador do Windows. Mantenha o túnel aberto. Se a porta local estiver ocupada, use outro número em ambos os lados e no parâmetro `--port` do aplicativo. Não exponha o servidor HTTP diretamente à internet.
 
-Edite uma cópia de `examples/config.json` para acompanhar seus serviços reais. O exemplo não pressupõe que nginx ou PostgreSQL estejam instalados. Configure sempre um token:
+Edite uma cópia de `examples/config.json` para acompanhar seus serviços reais. O exemplo não pressupõe que nginx ou PostgreSQL estejam instalados. O servidor HTTP exige um token forte (ao menos 24 caracteres ASCII seguros para URL):
 
 ```bash
 export OPENDEVOPS_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"

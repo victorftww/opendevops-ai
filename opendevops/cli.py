@@ -21,6 +21,7 @@ def main(argv=None):
     if args.command=='snapshot': print(json.dumps(snapshot(cfg),indent=2,ensure_ascii=False)); return
     if args.command=='prompt': print(prompt(snapshot(cfg))); return
     if not 1024<=args.port<=65535: parser.error('Port must be between 1024 and 65535')
+    if not cfg.token: parser.error('OPENDEVOPS_TOKEN is required to start the dashboard')
     if os.geteuid()==0: parser.error('Do not run the dashboard as root; use an unprivileged user')
     with Server(args.port,cfg,None if args.no_history else args.history_path) as server:
         print(f'OpenDevOps AI: http://127.0.0.1:{server.server_port}',flush=True)

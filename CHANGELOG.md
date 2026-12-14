@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Require a strong bearer token for HTTP server startup and all API requests.
+- Bound concurrent HTTP connection workers to 16 and set a 10-second socket inactivity timeout.
+
 ## 0.4.0-beta.1
 - Fix static HEAD support and consistent process RSS metrics.
 - Dynamic page titles and optional tab-scoped authentication memory.

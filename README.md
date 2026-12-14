@@ -57,7 +57,7 @@ From a remote machine, create an SSH tunnel (replace the placeholders):
 ssh -N -L 8765:127.0.0.1:8765 USER@SERVER_IP
 ```
 
-Then open the same local URL. Do not expose the HTTP server to the public internet or run it behind a public reverse proxy. The dashboard binds to loopback and refuses root execution. Always configure a strong token; loopback is not a multi-user security boundary.
+Then open the same local URL. Do not expose the HTTP server to the public internet or run it behind a public reverse proxy. The dashboard binds to loopback and refuses root execution. The HTTP server requires a strong token (at least 24 URL-safe ASCII characters); loopback is not a multi-user security boundary.
 
 ### Protected access
 

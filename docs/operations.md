@@ -13,7 +13,7 @@ Run as a dedicated unprivileged account. A dedicated user will not automatically
 
 Configuration is strict. Each unit list allows up to 30 entries. The API and CLI never execute arbitrary user-entered shell commands. When enabled, restarts operate on the account's own Systemd user manager, not system services. Only allowlist services you own and can safely restart. A restart can cause downtime. Docker and PM2 are read-only collectors; Docker socket access itself is highly privileged.
 
-Environment variables: `OPENDEVOPS_TOKEN` (URL-safe ASCII, at least 24 characters), `OPENAI_API_KEY`, `OPENDEVOPS_AUDIT_PATH` (default `~/.local/state/opendevops/audit.jsonl`). Use a private config/environment file with mode 0600 if making the service persistent. Never commit credentials. A user service example is in `examples/opendevops.service`; edit its absolute paths before use and load via `systemctl --user daemon-reload` and `systemctl --user start opendevops`. A login/user systemd manager is required. No automatic setup modifies your server.
+Environment variables: `OPENDEVOPS_TOKEN` (mandatory for the HTTP server; URL-safe ASCII, at least 24 characters), `OPENAI_API_KEY`, `OPENDEVOPS_AUDIT_PATH` (default `~/.local/state/opendevops/audit.jsonl`). Use a private config/environment file with mode 0600 if making the service persistent. Never commit credentials. A user service example is in `examples/opendevops.service`; edit its absolute paths before use and load via `systemctl --user daemon-reload` and `systemctl --user start opendevops`. A login/user systemd manager is required. No automatic setup modifies your server.
 
 ## Optional API
 
