@@ -1,3 +1,12 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" alt="OpenDevOps AI" width="520">
+  </picture>
+</p>
+
+[![CI](https://github.com/victorftww/opendevops-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/victorftww/opendevops-ai/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/victorftww/opendevops-ai?include_prereleases)](https://github.com/victorftww/opendevops-ai/releases) [![MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![Status](https://img.shields.io/badge/status-public%20beta-orange)
+
 # OpenDevOps AI
 
 **Console local para monitorar uma VPS Linux e preparar diagnósticos assistidos por IA.**
@@ -5,6 +14,16 @@
 [English](README.md) · [Segurança](SECURITY.md) · [Roadmap](docs/roadmap.md)
 
 Projeto independente em versão inicial (0.4.0-beta.1), sem afiliação à OpenAI. A proposta é ajudar desenvolvedores que administram várias aplicações em servidores pequenos, sem conceder acesso root nem execução livre de comandos a agentes de IA.
+
+## Demonstração
+
+![Painel de monitoramento com dados fictícios](docs/assets/dashboard-demo.png)
+
+*Captura do frontend da beta com respostas simuladas da API. Não representa um servidor real.*
+
+![Catálogo de projetos fictícios](docs/assets/projects-demo.png)
+
+**Validação inicial:** 30 testes automatizados passaram na VPS Ubuntu 24.04 e a primeira execução do CI passou em Python 3.10–3.13. O piloto registrou aproximadamente 15 MiB de memória contabilizada pelo Systemd; não é um benchmark padronizado.
 
 ## O que já existe
 
@@ -21,6 +40,7 @@ Projeto independente em versão inicial (0.4.0-beta.1), sem afiliação à OpenA
 Requisitos: Linux e Python 3.10 ou superior. Use uma conta comum, **não root**. O aplicativo não abre portas públicas e não requer instalação de dependências de execução.
 
 ```bash
+git clone https://github.com/victorftww/opendevops-ai.git
 cd opendevops-ai
 export OPENDEVOPS_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 # Consulte em privado para autenticar no navegador; não compartilhe.
